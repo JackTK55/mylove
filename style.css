@@ -1,0 +1,84 @@
+/* -------- Paleta -------- */
+:root{
+  --bg1:#4a004a;
+  --bg2:#1a001a;
+  --bg3:#000020;
+  --pink:#ff80ab;
+  --pink-light:#ffc2d1;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  height:100%;
+  font-family:'Montserrat',sans-serif;
+  display:grid;            /* 🡢 garante centralização universal */
+  place-items:center;      /* centra <body> em grid root */
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%) fixed;
+}
+
+/* -------- Cartão -------- */
+.card{
+  width:min(92vw,420px);
+  padding:26px 22px 38px;
+  text-align:center;
+  background:rgba(0,0,0,.45);
+  border:1px solid var(--pink);
+  border-radius:22px;
+  box-shadow:0 0 28px rgba(255,128,171,.5);
+  transition:.8s ease;
+  color:var(--white);
+  z-index:2;
+}
+.card.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  color:var(--pink);
+  font-size:clamp(1.8rem,5vw,2.5rem);
+  margin-bottom:.5rem;
+}
+p{
+  font-size:clamp(.95rem,2.6vw,1.1rem);
+  color:var(--pink-light);
+  margin-top:.5rem;
+}
+
+/* -------- Corações de fundo -------- */
+#hearts-bg{position:fixed;inset:0;overflow:hidden;z-index:1}
+.heart-fall{position:absolute;top:-5vh;animation:fall linear infinite}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* -------- Corações do puzzle -------- */
+.puzzle-heart{
+  position:absolute;
+  font-size:3.2rem;
+  font-weight:600;
+  color:var(--white);
+  text-shadow:0 0 6px var(--pink);
+  cursor:pointer;
+  user-select:none;
+  animation:pop 9s linear forwards;
+}
+@keyframes pop{
+  0%{opacity:0;transform:scale(.2)}
+  10%{opacity:1;transform:scale(1)}
+  85%{opacity:1}
+  100%{opacity:0;transform:scale(0) translateY(60vh)}
+}
+
+/* Shake ao erro */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
+
+/* Telas muito baixas (paisagem móvel) */
+@media (max-height:500px){
+  .card{transform:scale(.85)}
+  .puzzle-heart{font-size:2.4rem}
+}
